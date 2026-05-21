@@ -148,62 +148,112 @@ export default function GamePage() {
     return `${m}:${s.toString().padStart(2, '0')}`
   }
 
-  const getMedal = (index: number) => {
-    if (index === 0) return '🥇'
-    if (index === 1) return '🥈'
-    if (index === 2) return '🥉'
-    return `#${index + 1}`
-  }
-
   // === LANDING STATE ===
   if (gameState === 'landing') {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
-        <div className="max-w-lg w-full text-center">
-          <div className="animate-float mb-6">
-            <span className="text-6xl">🏠</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-3 leading-tight">
+      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: 'clamp(20px, 4vw, 40px)' }}>
+        <div style={{ width: '100%', maxWidth: 640, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          {/* Title */}
+          <h1
+            className="animate-slide-in"
+            style={{
+              fontSize: 'clamp(36px, 8vw, 56px)',
+              fontWeight: 500,
+              color: '#15102E',
+              margin: '0 0 16px',
+              lineHeight: 1.05,
+              letterSpacing: '-0.02em',
+              textAlign: 'center',
+              fontFamily: "'Zin Display Condensed', 'Plus Jakarta Sans', sans-serif",
+            }}
+          >
             Real or Fake?
           </h1>
-          <p className="text-lg font-semibold text-primary mb-2">
-            Flent Tenant Complaints Edition
-          </p>
-          <p className="text-muted mb-8 text-base">
+
+          {/* Subtitle */}
+          <p style={{
+            fontSize: 'clamp(14px, 2.5vw, 17px)',
+            color: '#8C8C8C',
+            margin: '0 0 40px',
+            lineHeight: 1.65,
+            textAlign: 'center',
+            maxWidth: 480,
+          }}>
             We get some wild maintenance tickets. Can you tell which ones are real complaints from actual tenants and which ones we totally made up?
           </p>
 
+          {/* CTA */}
           <button
             onClick={() => setGameState('name')}
-            className="inline-flex items-center justify-center px-8 h-[52px] bg-primary text-white font-bold text-lg rounded-[16px] hover:opacity-90 transition-all duration-150 cursor-pointer"
-            style={{ boxShadow: '-3px 3px 0px 0px rgba(0,0,0,1)' }}
+            className="cursor-pointer transition-all duration-150 hover:scale-[1.03]"
+            style={{
+              height: 56,
+              padding: '0 48px',
+              background: '#15102E',
+              color: '#fff',
+              border: '1px solid #fff',
+              borderRadius: 16,
+              fontSize: 16,
+              fontWeight: 600,
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              boxShadow: '-3px 3px 0px 0px rgba(0,0,0,1)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10,
+            }}
           >
-            Start Game 🎮
+            Start Game
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
 
           {/* Leaderboard */}
           {leaderboard.length > 0 && (
-            <div className="mt-12 bg-white rounded-[24px] border border-border p-6 text-left">
-              <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-                🏆 Leaderboard
-              </h2>
-              <div className="space-y-2">
+            <div className="w-full" style={{ maxWidth: 520, marginTop: 56 }}>
+              <div style={{ background: '#fff', borderRadius: 24, border: '1px solid #e6e6e6', overflow: 'hidden' }}>
                 {leaderboard.map((entry, i) => (
                   <div
                     key={entry.id}
-                    className="flex items-center justify-between py-2 px-3 rounded-xl"
                     style={{
-                      backgroundColor: i < 3 ? ['#CFF0E9', '#FFF4C3', '#FFE2D8'][i] : 'transparent',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '14px 20px',
+                      borderBottom: i < leaderboard.length - 1 ? '1px solid #f0efeb' : 'none',
                     }}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold w-8">{getMedal(i)}</span>
-                      <span className="font-semibold text-foreground text-sm">{entry.player_name}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                      <div style={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: '50%',
+                        background: i < 3 ? ['#CFF0E9', '#FFF4C3', '#FFE2D8'][i] : '#f5f5f3',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: i < 3 ? 14 : 12,
+                        fontWeight: 700,
+                        color: i < 3 ? ['#008E75', '#9A7A00', '#C64747'][i] : '#8C8C8C',
+                        flexShrink: 0,
+                      }}>
+                        {i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}
+                      </div>
+                      <span style={{ fontSize: 14, fontWeight: 600, color: '#15102E' }}>{entry.player_name}</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold text-primary">{entry.score}/{entry.total_questions}</span>
-                      {entry.time_seconds && (
-                        <span className="text-xs text-muted">{formatTime(entry.time_seconds)}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <span style={{
+                        fontSize: 13,
+                        fontWeight: 700,
+                        color: '#008E75',
+                        background: '#CFF0E9',
+                        padding: '4px 10px',
+                        borderRadius: 200,
+                      }}>
+                        {entry.score}/{entry.total_questions}
+                      </span>
+                      {entry.time_seconds != null && (
+                        <span style={{ fontSize: 12, color: '#BABABA', fontWeight: 500 }}>{formatTime(entry.time_seconds)}</span>
                       )}
                     </div>
                   </div>
@@ -219,28 +269,84 @@ export default function GamePage() {
   // === NAME STATE ===
   if (gameState === 'name') {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
-        <div className="max-w-md w-full text-center animate-pop-in">
-          <span className="text-5xl mb-4 block">✍️</span>
-          <h2 className="text-2xl font-bold text-foreground mb-2">What&apos;s your name?</h2>
-          <p className="text-muted mb-6">So we can put you on the leaderboard when you crush it.</p>
+      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: 'clamp(20px, 4vw, 40px)' }}>
+        <div style={{ width: '100%', maxWidth: 480, display: 'flex', flexDirection: 'column', alignItems: 'center' }} className="animate-pop-in">
+          <button
+            onClick={() => setGameState('landing')}
+            className="cursor-pointer transition-all duration-150 hover:opacity-70"
+            style={{
+              alignSelf: 'flex-start',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              background: 'none',
+              border: 'none',
+              fontSize: 14,
+              fontWeight: 500,
+              color: '#8C8C8C',
+              marginBottom: 32,
+              padding: 0,
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Back
+          </button>
+          <span className="text-5xl mb-6 block">✍️</span>
+          <h2 style={{
+            fontSize: 'clamp(24px, 5vw, 32px)',
+            fontWeight: 500,
+            color: '#15102E',
+            margin: '0 0 8px',
+            lineHeight: 1.1,
+            letterSpacing: '-0.01em',
+            textAlign: 'center',
+            fontFamily: "'Zin Display Condensed', 'Plus Jakarta Sans', sans-serif",
+          }}>
+            What&apos;s your name?
+          </h2>
+          <p style={{ fontSize: 15, color: '#8C8C8C', margin: '0 0 28px', textAlign: 'center', lineHeight: 1.6 }}>
+            So we can put you on the leaderboard when you crush it.
+          </p>
           <input
             type="text"
             value={playerName}
             onChange={e => setPlayerName(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter' && playerName.trim()) startGame() }}
             placeholder="Enter your name..."
-            className="w-full h-[52px] px-5 rounded-[16px] border border-border bg-white text-foreground font-medium text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 mb-4"
+            className="w-full h-[52px] px-5 rounded-[16px] border border-border bg-white text-foreground font-medium text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 mb-6"
             autoFocus
           />
           <button
             onClick={startGame}
             disabled={!playerName.trim()}
-            className="inline-flex items-center justify-center px-8 h-[52px] bg-primary text-white font-bold text-lg rounded-[16px] hover:opacity-90 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-            style={{ boxShadow: '-3px 3px 0px 0px rgba(0,0,0,1)' }}
+            className="cursor-pointer transition-all duration-150 hover:scale-[1.03] disabled:opacity-40 disabled:cursor-not-allowed"
+            style={{
+              height: 56,
+              padding: '0 48px',
+              background: '#15102E',
+              color: '#fff',
+              border: '1px solid #fff',
+              borderRadius: 16,
+              fontSize: 16,
+              fontWeight: 600,
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              boxShadow: '-3px 3px 0px 0px rgba(0,0,0,1)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10,
+            }}
           >
-            Let&apos;s Go! 🚀
+            Let&apos;s Go!
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
+          <div style={{ marginTop: 16, fontSize: 12, color: '#BABABA' }}>
+            or press <span style={{ fontWeight: 600, color: '#8C8C8C' }}>Enter ↵</span>
+          </div>
         </div>
       </div>
     )
@@ -250,106 +356,188 @@ export default function GamePage() {
   if (gameState === 'playing') {
     const current = gameComplaints[currentRound]
     return (
-      <div className="flex-1 flex flex-col items-center px-4 py-6">
-        {/* Top bar */}
-        <div className="max-w-lg w-full flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-primary bg-pastel-green px-3 py-1 rounded-full">
-              Score: {score}
-            </span>
-          </div>
-          <div className="text-sm font-semibold text-muted">
-            ⏱️ {formatTime(timer)}
-          </div>
-        </div>
+      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
+        {/* Stacked card container */}
+        <div style={{ maxWidth: 440, width: '100%', position: 'relative' }}>
+          {/* Background stacked cards */}
+          <div style={{
+            position: 'absolute',
+            top: 8,
+            left: 8,
+            right: -8,
+            bottom: -8,
+            background: '#fff',
+            borderRadius: 20,
+            border: '1px solid #e6e6e6',
+            transform: 'rotate(2deg)',
+          }} />
+          <div style={{
+            position: 'absolute',
+            top: 4,
+            left: 4,
+            right: -4,
+            bottom: -4,
+            background: '#fff',
+            borderRadius: 20,
+            border: '1px solid #e6e6e6',
+            transform: 'rotate(1deg)',
+          }} />
 
-        {/* Progress bar */}
-        <div className="max-w-lg w-full mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-muted">Question {currentRound + 1} of {TOTAL_ROUNDS}</span>
-            <span className="text-xs font-semibold text-muted">{Math.round(((currentRound + 1) / TOTAL_ROUNDS) * 100)}%</span>
-          </div>
-          <div className="w-full h-2 bg-border rounded-full overflow-hidden">
-            <div
-              className="h-full bg-primary rounded-full transition-all duration-300"
-              style={{ width: `${((currentRound + 1) / TOTAL_ROUNDS) * 100}%` }}
-            />
-          </div>
-        </div>
-
-        {/* Flashcard */}
-        <div className="max-w-lg w-full flex-1 flex flex-col items-center justify-center">
+          {/* Main card */}
           <div
-            className={`relative w-full bg-white rounded-[24px] border border-border p-8 ${
+            className={`relative ${
               animatingOut ? 'animate-slide-out' : 'animate-slide-in'
             } ${lastAnswer === 'wrong' ? 'animate-shake' : ''}`}
-            style={{ boxShadow: '0px 4px 24px rgba(0,0,0,0.06)' }}
+            style={{
+              background: '#fff',
+              borderRadius: 20,
+              border: '1px solid #e6e6e6',
+              padding: 'clamp(20px, 5vw, 28px)',
+              display: 'flex',
+              flexDirection: 'column',
+              position: 'relative',
+              zIndex: 1,
+            }}
           >
             {showConfetti && <ConfettiEffect />}
 
-            <div className="text-center mb-6">
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pastel-yellow text-lg mb-4">
-                🎫
-              </span>
-              <p className="text-lg md:text-xl font-semibold text-foreground leading-relaxed">
-                &ldquo;{current.text}&rdquo;
-              </p>
+            {/* Segmented progress bar + score/timer */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
+              <div style={{ flex: 1, display: 'flex', gap: 3 }}>
+                {Array.from({ length: TOTAL_ROUNDS }).map((_, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      flex: 1,
+                      height: 4,
+                      borderRadius: 2,
+                      background: i < currentRound ? '#15102E' : i === currentRound ? '#008E75' : '#e6e6e6',
+                      transition: 'background 0.3s',
+                    }}
+                  />
+                ))}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                <span style={{ fontSize: 12, fontWeight: 600, color: '#008E75' }}>{score}/{currentRound}</span>
+                <span style={{ fontSize: 12, color: '#BABABA' }}>{formatTime(timer)}</span>
+              </div>
             </div>
+
+            {/* Question label */}
+            <div style={{
+              fontSize: 11,
+              fontWeight: 700,
+              color: '#15102E',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase' as const,
+              marginBottom: 12,
+              fontFamily: 'monospace',
+            }}>
+              Question {String(currentRound + 1).padStart(2, '0')}
+            </div>
+
+            {/* Complaint text */}
+            <p style={{
+              fontSize: 'clamp(20px, 5vw, 26px)',
+              fontWeight: 500,
+              color: '#15102E',
+              lineHeight: 1.4,
+              margin: '0 0 32px',
+              fontFamily: "'Zin Display Condensed', 'Plus Jakarta Sans', sans-serif",
+            }}>
+              &ldquo;{current.text}&rdquo;
+            </p>
 
             {/* Answer feedback */}
             {answered && (
-              <div className={`animate-pop-in text-center mb-4 p-4 rounded-[16px] ${
-                lastAnswer === 'correct' ? 'bg-pastel-green' : 'bg-pastel-coral'
-              }`}>
-                <p className="text-2xl mb-1">
-                  {lastAnswer === 'correct' ? '🎉 Correct!' : '😅 Nope!'}
+              <div
+                className="animate-pop-in"
+                style={{
+                  padding: '16px 20px',
+                  borderRadius: 14,
+                  background: lastAnswer === 'correct' ? '#CFF0E9' : '#FFE2D8',
+                  marginBottom: 24,
+                }}
+              >
+                <p style={{
+                  fontSize: 18,
+                  fontWeight: 700,
+                  color: lastAnswer === 'correct' ? '#008E75' : '#C64747',
+                  margin: '0 0 4px',
+                  fontFamily: "'Zin Display Condensed', 'Plus Jakarta Sans', sans-serif",
+                }}>
+                  {lastAnswer === 'correct' ? 'Correct!' : 'Nope!'}
                 </p>
-                <p className="text-sm font-medium text-foreground">
-                  This was <span className="font-bold">{current.isReal ? 'REAL' : 'FAKE'}</span>
+                <p style={{ fontSize: 14, fontWeight: 500, color: '#15102E', margin: 0 }}>
+                  This was <span style={{ fontWeight: 700 }}>{current.isReal ? 'REAL' : 'FAKE'}</span>
                 </p>
-                {lastAnswer === 'correct' && current.isReal && (current.raisedBy || current.pid) && (
-                  <div className="mt-2 inline-flex items-center gap-2 bg-white/60 px-3 py-1.5 rounded-full">
-                    <span className="text-xs font-semibold text-primary">
-                      Raised by {current.raisedBy}{current.pid ? ` · ${current.pid}` : ''}
-                    </span>
-                  </div>
-                )}
                 {current.context && (
-                  <p className="text-sm text-muted mt-2">{current.context}</p>
+                  <p style={{ fontSize: 13, color: '#8C8C8C', marginTop: 8, marginBottom: 0, lineHeight: 1.5 }}>{current.context}</p>
                 )}
               </div>
             )}
 
             {/* Buttons */}
-            {!answered ? (
-              <div className="flex gap-4 justify-center">
-                <button
-                  onClick={() => handleAnswer(true)}
-                  className="flex-1 h-[52px] bg-primary text-white font-bold text-base rounded-[16px] hover:opacity-90 transition-all duration-150 cursor-pointer"
-                  style={{ boxShadow: '-3px 3px 0px 0px rgba(0,0,0,1)' }}
-                >
-                  REAL 🏠
-                </button>
-                <button
-                  onClick={() => handleAnswer(false)}
-                  className="flex-1 h-[52px] bg-accent text-white font-bold text-base rounded-[16px] hover:opacity-90 transition-all duration-150 cursor-pointer"
-                  style={{ boxShadow: '-3px 3px 0px 0px rgba(0,0,0,1)' }}
-                >
-                  FAKE 🤥
-                </button>
-              </div>
-            ) : (
-              <div className="flex justify-center">
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 'auto' }}>
+              {!answered ? (
+                <>
+                  <button
+                    onClick={() => handleAnswer(true)}
+                    style={{
+                      height: 44,
+                      padding: '0 28px',
+                      background: '#008E75',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: 12,
+                      fontSize: 15,
+                      fontWeight: 600,
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Real
+                  </button>
+                  <button
+                    onClick={() => handleAnswer(false)}
+                    style={{
+                      height: 44,
+                      padding: '0 28px',
+                      background: '#FF9A6D',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: 12,
+                      fontSize: 15,
+                      fontWeight: 600,
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Fake
+                  </button>
+                </>
+              ) : (
                 <button
                   onClick={nextRound}
                   disabled={submittingScore}
-                  className="px-8 h-[44px] bg-foreground text-white font-semibold text-sm rounded-[16px] hover:opacity-90 transition-all duration-150 cursor-pointer disabled:opacity-60"
-                  style={{ boxShadow: '-3px 3px 0px 0px rgba(0,0,0,0.3)' }}
+                  style={{
+                    height: 44,
+                    padding: '0 28px',
+                    background: '#15102E',
+                    color: '#fff',
+                    border: 'none',
+                    borderRadius: 12,
+                    fontSize: 15,
+                    fontWeight: 600,
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    cursor: 'pointer',
+                    opacity: submittingScore ? 0.6 : 1,
+                  }}
                 >
-                  {currentRound + 1 >= TOTAL_ROUNDS ? (submittingScore ? 'Saving...' : 'See Results →') : 'Next →'}
+                  {currentRound + 1 >= TOTAL_ROUNDS ? (submittingScore ? 'Saving...' : 'See Results') : 'Next'}
                 </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -359,77 +547,206 @@ export default function GamePage() {
   // === RESULTS STATE ===
   if (gameState === 'results') {
     const percentage = Math.round((score / TOTAL_ROUNDS) * 100)
-    let emoji = '🤔'
-    let message = 'Not bad!'
-    if (percentage >= 90) { emoji = '🧠'; message = 'Tenant complaint GENIUS!' }
-    else if (percentage >= 70) { emoji = '🔥'; message = 'Impressive! You know tenants well.' }
-    else if (percentage >= 50) { emoji = '😏'; message = 'Decent! Some tricky ones in there.' }
-    else { emoji = '😬'; message = 'Tenants are unpredictable, huh?' }
+    let heading = 'Good Try!'
+    let subtitle = ''
+    if (percentage >= 90) { heading = 'Congrats!'; subtitle = `Fantastic job! You answered ${score} out of ${TOTAL_ROUNDS} questions correctly! Keep up the great work!` }
+    else if (percentage >= 70) { heading = 'Well Done!'; subtitle = `Impressive! You got ${score} out of ${TOTAL_ROUNDS} right. You really know your tenant complaints!` }
+    else if (percentage >= 50) { heading = 'Not Bad!'; subtitle = `You answered ${score} out of ${TOTAL_ROUNDS} correctly. Some tricky ones in there!` }
+    else { heading = 'Good Try!'; subtitle = `You got ${score} out of ${TOTAL_ROUNDS} right. Tenants are unpredictable, huh? Give it another shot!` }
+
+    const ringSize = 160
+    const strokeWidth = 12
+    const radius = (ringSize - strokeWidth) / 2
+    const circumference = 2 * Math.PI * radius
+    const strokeDashoffset = circumference - (percentage / 100) * circumference
 
     return (
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
-        <div className="max-w-lg w-full text-center animate-pop-in">
-          <span className="text-6xl mb-4 block">{emoji}</span>
-          <h2 className="text-3xl font-extrabold text-foreground mb-2">Game Over!</h2>
-          <p className="text-lg text-muted mb-6">{message}</p>
-
-          <div className="bg-white rounded-[24px] border border-border p-6 mb-6" style={{ boxShadow: '0px 4px 24px rgba(0,0,0,0.06)' }}>
-            <div className="grid grid-cols-3 gap-4">
-              <div className="text-center">
-                <p className="text-3xl font-extrabold text-primary">{score}</p>
-                <p className="text-xs text-muted font-medium mt-1">Correct</p>
-              </div>
-              <div className="text-center">
-                <p className="text-3xl font-extrabold text-accent">{TOTAL_ROUNDS - score}</p>
-                <p className="text-xs text-muted font-medium mt-1">Wrong</p>
-              </div>
-              <div className="text-center">
-                <p className="text-3xl font-extrabold text-foreground">{formatTime(timer)}</p>
-                <p className="text-xs text-muted font-medium mt-1">Time</p>
+      <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: 'clamp(20px, 4vw, 40px)' }}>
+        <div style={{ width: '100%', maxWidth: 440 }} className="animate-pop-in">
+          {/* Card */}
+          <div style={{
+            background: '#fff',
+            borderRadius: 24,
+            border: '1px solid #e6e6e6',
+            padding: 'clamp(28px, 6vw, 40px) clamp(24px, 5vw, 36px)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+          }}>
+            {/* Score ring */}
+            <div style={{ position: 'relative', width: ringSize, height: ringSize, marginBottom: 28 }}>
+              <svg width={ringSize} height={ringSize} style={{ transform: 'rotate(-90deg)' }}>
+                <circle
+                  cx={ringSize / 2}
+                  cy={ringSize / 2}
+                  r={radius}
+                  fill="none"
+                  stroke="#e6e6e6"
+                  strokeWidth={strokeWidth}
+                />
+                <circle
+                  cx={ringSize / 2}
+                  cy={ringSize / 2}
+                  r={radius}
+                  fill="none"
+                  stroke={percentage >= 70 ? '#008E75' : percentage >= 40 ? '#FF9A6D' : '#C64747'}
+                  strokeWidth={strokeWidth}
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={strokeDashoffset}
+                  style={{ transition: 'stroke-dashoffset 1s ease' }}
+                />
+              </svg>
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+                <div>
+                  <span style={{ fontSize: 36, fontWeight: 800, color: '#15102E', lineHeight: 1 }}>{score}</span>
+                  <span style={{ fontSize: 16, fontWeight: 500, color: '#8C8C8C' }}>/{TOTAL_ROUNDS}</span>
+                </div>
+                <span style={{ fontSize: 12, fontWeight: 600, color: '#008E75', marginTop: 2 }}>Your Score</span>
               </div>
             </div>
-          </div>
 
-          <button
-            onClick={() => {
-              setGameState('landing')
-              fetchLeaderboard()
-            }}
-            className="inline-flex items-center justify-center px-8 h-[52px] bg-primary text-white font-bold text-lg rounded-[16px] hover:opacity-90 transition-all duration-150 cursor-pointer"
-            style={{ boxShadow: '-3px 3px 0px 0px rgba(0,0,0,1)' }}
-          >
-            Play Again 🔄
-          </button>
+            {/* Heading */}
+            <h2 style={{
+              fontSize: 'clamp(26px, 6vw, 34px)',
+              fontWeight: 500,
+              color: '#15102E',
+              margin: '0 0 8px',
+              lineHeight: 1.15,
+              letterSpacing: '-0.02em',
+              fontFamily: "'Zin Display Condensed', 'Plus Jakarta Sans', sans-serif",
+            }}>
+              {heading}<br />Your Quiz Is Done!
+            </h2>
+
+            <p style={{ fontSize: 14, color: '#8C8C8C', margin: '0 0 20px', lineHeight: 1.6, maxWidth: 320 }}>
+              Well done, you&apos;ve completed the quiz! Here&apos;s how you did:
+            </p>
+
+            {/* Result pill */}
+            <div style={{
+              background: '#CFF0E9',
+              borderRadius: 200,
+              padding: '10px 20px',
+              fontSize: 13,
+              fontWeight: 600,
+              color: '#008E75',
+              lineHeight: 1.5,
+              marginBottom: 28,
+              maxWidth: 320,
+            }}>
+              {subtitle}
+            </div>
+
+            {/* Time */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 28 }}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="6" stroke="#BABABA" strokeWidth="1.2" />
+                <path d="M7 4V7.5L9 9" stroke="#BABABA" strokeWidth="1.2" strokeLinecap="round" />
+              </svg>
+              <span style={{ fontSize: 14, fontWeight: 500, color: '#8C8C8C' }}>Completed in {formatTime(timer)}</span>
+            </div>
+
+            {/* Play again button */}
+            <button
+              onClick={() => {
+                setGameState('landing')
+                fetchLeaderboard()
+              }}
+              style={{
+                height: 48,
+                padding: '0 36px',
+                background: '#008E75',
+                color: '#fff',
+                border: 'none',
+                borderRadius: 14,
+                fontSize: 15,
+                fontWeight: 600,
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                cursor: 'pointer',
+                width: '100%',
+              }}
+            >
+              Play Again
+            </button>
+          </div>
 
           {/* Leaderboard */}
           {leaderboard.length > 0 && (
-            <div className="mt-8 bg-white rounded-[24px] border border-border p-6 text-left">
-              <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-                🏆 Leaderboard
+            <div style={{ marginTop: 32 }}>
+              <h2 style={{
+                fontFamily: "'Zin Display Condensed', 'Plus Jakarta Sans', sans-serif",
+                fontSize: 'clamp(22px, 4vw, 28px)',
+                fontWeight: 500,
+                color: '#15102E',
+                letterSpacing: '-0.01em',
+                textAlign: 'center',
+                margin: '0 0 16px',
+              }}>
+                Leaderboard
               </h2>
-              <div className="space-y-2">
-                {leaderboard.map((entry, i) => (
-                  <div
-                    key={entry.id}
-                    className={`flex items-center justify-between py-2 px-3 rounded-xl ${
-                      entry.player_name === playerName && entry.score === score ? 'ring-2 ring-primary' : ''
-                    }`}
-                    style={{
-                      backgroundColor: i < 3 ? ['#CFF0E9', '#FFF4C3', '#FFE2D8'][i] : 'transparent',
-                    }}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold w-8">{getMedal(i)}</span>
-                      <span className="font-semibold text-foreground text-sm">{entry.player_name}</span>
+              <div style={{ background: '#fff', borderRadius: 20, border: '1px solid #e6e6e6', overflow: 'hidden' }}>
+                {leaderboard.map((entry, i) => {
+                  const isYou = entry.player_name === playerName && entry.score === score
+                  return (
+                    <div
+                      key={entry.id}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '12px 16px',
+                        borderBottom: i < leaderboard.length - 1 ? '1px solid #f0efeb' : 'none',
+                        background: isYou ? '#F0FBF8' : 'transparent',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                        <div style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: '50%',
+                          background: i < 3 ? ['#CFF0E9', '#FFF4C3', '#FFE2D8'][i] : '#f5f5f3',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: i < 3 ? 12 : 11,
+                          fontWeight: 700,
+                          color: i < 3 ? ['#008E75', '#9A7A00', '#C64747'][i] : '#8C8C8C',
+                          flexShrink: 0,
+                        }}>
+                          {i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                          <span style={{ fontSize: 13, fontWeight: 600, color: '#15102E' }}>{entry.player_name}</span>
+                          {isYou && <span style={{ fontSize: 10, fontWeight: 600, color: '#008E75' }}>That&apos;s you!</span>}
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <span style={{
+                          fontSize: 12,
+                          fontWeight: 700,
+                          color: '#008E75',
+                          background: '#CFF0E9',
+                          padding: '3px 8px',
+                          borderRadius: 200,
+                        }}>
+                          {entry.score}/{entry.total_questions}
+                        </span>
+                        {entry.time_seconds != null && (
+                          <span style={{ fontSize: 11, color: '#BABABA', fontWeight: 500 }}>{formatTime(entry.time_seconds)}</span>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold text-primary">{entry.score}/{entry.total_questions}</span>
-                      {entry.time_seconds && (
-                        <span className="text-xs text-muted">{formatTime(entry.time_seconds)}</span>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </div>
           )}
